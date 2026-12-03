@@ -1,0 +1,23 @@
+{
+  "name": "Ubuntu GNOME GPU Desktop",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "hostRequirements": {
+    "gpu": "optional",
+    "memory": "8gb"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/nvidia-cuda:1": {
+      "installCudnn": true
+    }
+  },
+  "forwardPorts":,
+  "portsAttributes": {
+    "6080": {
+      "label": "Ubuntu GNOME Desktop",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "bash /usr/local/bin/start-gnome.sh"
+}
