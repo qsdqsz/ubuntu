@@ -12,7 +12,7 @@
       "installCudnn": true
     }
   },
-  "forwardPorts":,
+  "forwardPorts": [6080],
   "portsAttributes": {
     "6080": {
       "label": "Ubuntu GNOME Desktop",
