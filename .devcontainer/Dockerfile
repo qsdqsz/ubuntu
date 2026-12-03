@@ -2,7 +2,6 @@ FROM ://microsoft.com
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Install GNOME Desktop, D-Bus, and noVNC/TigerVNC
 RUN apt-get update && apt-get install -y \
     ubuntu-desktop-minimal \
     gnome-terminal \
@@ -13,7 +12,6 @@ RUN apt-get update && apt-get install -y \
     websockify \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Set up VNC password ("vscode") for the default user
 USER vscode
 RUN mkdir -p /home/vscode/.vnc && \
     echo "vscode" | vncpasswd -f > /home/vscode/.vnc/passwd && \
